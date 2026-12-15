@@ -10,6 +10,7 @@ create table if not exists public.docs (
 );
 
 alter table public.docs enable row level security;
+grant select, insert, update, delete on public.docs to authenticated;
 
 create policy "docs: leer los propios" on public.docs
   for select using (auth.uid() = user_id);
